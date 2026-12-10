@@ -1,4 +1,3 @@
-
 from model import Peralatan, Peminjaman
 
 
@@ -7,164 +6,107 @@ class ManajemenPeminjaman:
     def __init__(self):
         self.data_peralatan = {}
         self.data_peminjaman = {}
+        self._nomor_urut_pinjam = 1
 
-    
-    def tambah_peralatan(self, peralatan):
+    def tambah_peralatan(self, kode, nama, jumlah, kondisi="Baik"):
+        alat = Peralatan(kode, nama, jumlah, kondisi)
 
-        kode = peralatan.kode_alat
+        if alat.kode_alat in self.data_peralatan:
+            raise ValueError(f"Kode alat '{alat.kode_alat}' sudah tersedia!")
 
-        if kode in self.data_peralatan:
-            print("Kode alat sudah tersedia!")
-            return False
+        if alat.jumlah_tersedia <= 0:
+            raise ValueError("Jumlah peralatan harus lebih dari 0!")
 
-        if peralatan.jumlah_tersedia < 0:
-            print("Jumlah tidak boleh negatif!")
-            return False
+        self.data_peralatan[alat.kode_alat] = alat
+        return alat
 
-        self.data_peralatan[kode] = peralatan
-        print("Peralatan berhasil ditambahkan!")
-        return True
+    def daftar_peralatan(self):
+        return list(self.data_peralatan.values())
 
-    
-    def tampilkan_peralatan(self):
-
-        if not self.data_peralatan:
-            print("Belum ada data peralatan.")
-            return
-
-        print("\n===== DAFTAR PERALATAN =====")
-
-        for alat in self.data_peralatan.values():
-            print(alat)
-
-    
     def cari_peralatan(self, keyword):
+        kata = keyword.strip().lower()
+        return [
+            alat for alat in self.data_peralatan.values()
+            if kata in alat.kode_alat.lower() or kata in alat.nama_alat.lower()
+        ]
 
-        keyword = keyword.lower()
-        ditemukan = False
-
-        for alat in self.data_peralatan.values():
-
-            if (keyword in alat.kode_alat.lower()
-                    or keyword in alat.nama_alat.lower()):
-
-                print(alat)
-                ditemukan = True
-
-        if not ditemukan:
-            print("Peralatan tidak ditemukan!")
-
-    
-    def ubah_peralatan(self, kode, nama_baru,
-                       jumlah_baru, kondisi_baru):
-
+    def ubah_peralatan(self, kode, nama_baru, jumlah_baru, kondisi_baru):
+        kode = kode.strip().upper()
         if kode not in self.data_peralatan:
-            print("Peralatan tidak ditemukan!")
-            return False
+            raise ValueError("Peralatan tidak ditemukan!")
 
         if jumlah_baru < 0:
-            print("Jumlah tidak boleh negatif!")
-            return False
+            raise ValueError("Jumlah tidak boleh negatif!")
 
         alat = self.data_peralatan[kode]
-
         alat.nama_alat = nama_baru.strip()
-        alat.jumlah_tersedia = jumlah_baru
+        alat.jumlah_tersedia = int(jumlah_baru)
         alat.kondisi = kondisi_baru.strip()
+        return alat
 
-        print("Data peralatan berhasil diubah!")
-        return True
-
-    
     def hapus_peralatan(self, kode):
-
+        kode = kode.strip().upper()
         if kode not in self.data_peralatan:
-            print("Peralatan tidak ditemukan!")
-            return False
+            raise ValueError(f"Peralatan '{kode}' tidak ditemukan!")
 
         for pinjam in self.data_peminjaman.values():
-
-            if (pinjam.kode_alat == kode
-                    and pinjam.status == "Dipinjam"):
-
-                print("Alat sedang dipinjam, tidak bisa dihapus!")
-                return False
+            if pinjam.kode_alat == kode and pinjam.status == "Dipinjam":
+                raise ValueError("Alat sedang dipinjam, tidak bisa dihapus!")
 
         del self.data_peralatan[kode]
 
-        print("Peralatan berhasil dihapus!")
-        return True
-
-    
-    def pinjam_peralatan(self, peminjaman):
-
-        kode = peminjaman.kode_alat
-        id_pinjam = peminjaman.id_peminjaman
-
+    def catat_peminjaman(self, id_peminjam, nama_peminjam, kode_alat, jumlah):
+        kode = kode_alat.strip().upper()
         if kode not in self.data_peralatan:
-            print("Peralatan tidak ditemukan!")
-            return False
+            raise ValueError(f"Peralatan dengan kode '{kode}' tidak ditemukan!")
 
-        if id_pinjam in self.data_peminjaman:
-            print("ID peminjaman sudah digunakan!")
-            return False
-
-        if peminjaman.jumlah <= 0:
-            print("Jumlah harus lebih dari nol!")
-            return False
+        if jumlah <= 0:
+            raise ValueError("Jumlah pinjam harus lebih dari 0!")
 
         alat = self.data_peralatan[kode]
+        if not alat.kurangi_stok(jumlah):
+            raise ValueError(
+                f"Stok '{alat.nama_alat}' tidak mencukupi (tersedia: {alat.jumlah_tersedia})!"
+            )
 
-        if not alat.kurangi_stok(peminjaman.jumlah):
-            print("Stok peralatan tidak mencukupi!")
-            return False
+        id_peminjaman = f"PJM{self._nomor_urut_pinjam:03d}"
+        self._nomor_urut_pinjam += 1
 
-        peminjaman.nama_alat = alat.nama_alat
-        self.data_peminjaman[id_pinjam] = peminjaman
+        peminjaman = Peminjaman(
+            id_peminjaman=id_peminjaman,
+            id_peminjam=id_peminjam,
+            nama_peminjam=nama_peminjam,
+            kode_alat=kode,
+            nama_alat=alat.nama_alat,
+            jumlah=jumlah,
+        )
+        self.data_peminjaman[id_peminjaman] = peminjaman
+        return peminjaman
 
-        print("Peminjaman berhasil dicatat!")
-        print("ID Peminjaman:", id_pinjam)
+    def catat_pengembalian(self, id_peminjam, kode_alat):
+        nim = id_peminjam.strip()
+        kode = kode_alat.strip().upper()
 
-        return True
-
-    
-    def kembalikan_peralatan(self, id_peminjaman, jumlah):
-
-        if id_peminjaman not in self.data_peminjaman:
-            print("ID peminjaman tidak ditemukan!")
-            return False
-
-        pinjam = self.data_peminjaman[id_peminjaman]
-
-        if pinjam.status != "Dipinjam":
-            print("Peralatan sudah dikembalikan!")
-            return False
-
-        if jumlah <= 0 or jumlah > pinjam.jumlah:
-            print("Jumlah pengembalian tidak valid!")
-            return False
-
-        alat = self.data_peralatan[pinjam.kode_alat]
-
-        alat.tambah_stok(jumlah)
-        pinjam.jumlah -= jumlah
-
-        if pinjam.jumlah == 0:
-            pinjam.tandai_dikembalikan()
-
-        print("Pengembalian berhasil dicatat!")
-        print("Sisa pinjaman:", pinjam.jumlah)
-
-        return True
-
-    
-    def tampilkan_peminjaman(self):
-
-        if not self.data_peminjaman:
-            print("Belum ada transaksi peminjaman.")
-            return
-
-        print("\n===== DATA PEMINJAMAN =====")
-
+        transaksi_aktif = None
         for pinjam in self.data_peminjaman.values():
-            print(pinjam)
+            if (
+                pinjam.id_peminjam == nim
+                and pinjam.kode_alat == kode
+                and pinjam.status == "Dipinjam"
+            ):
+                transaksi_aktif = pinjam
+                break
+
+        if transaksi_aktif is None:
+            raise ValueError(
+                f"Tidak ada peminjaman aktif untuk NIM '{nim}' dengan kode alat '{kode}'!"
+            )
+
+        if kode in self.data_peralatan:
+            self.data_peralatan[kode].tambah_stok(transaksi_aktif.jumlah)
+
+        transaksi_aktif.tandai_dikembalikan()
+        return transaksi_aktif
+
+    def daftar_peminjaman(self):
+        return list(self.data_peminjaman.values())

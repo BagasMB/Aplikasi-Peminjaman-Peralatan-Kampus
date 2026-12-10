@@ -1,10 +1,12 @@
+# from management_kampus import ManajemenPeminjaman
+from model import Peralatan, Peminjaman
 class Menu:
     def __init__(self, manajer):
         self.manajer = manajer
 
     @staticmethod
     def _input_teks(label):
-        """Minta teks, ulangi sampai tidak kosong."""
+        # Minta teks, ulangi sampai tidak kosong.
         while True:
             nilai = input(f"{label}: ").strip()
             if nilai:
@@ -13,7 +15,7 @@ class Menu:
 
     @staticmethod
     def _input_angka(label, minimum=0):
-        """Minta bilangan bulat >= minimum, ulangi sampai valid."""
+        # Minta bilangan bulat >= minimum, ulangi sampai valid.
         while True:
             teks = input(f"{label}: ").strip()
             try:
@@ -43,14 +45,20 @@ class Menu:
         print(" 7. Lihat Riwayat Peminjaman")
         print(" 0. Keluar")
 
-    def _cetak_alat(self, daftar):
+    def _cetak_tabel_peralatan(self, daftar: list[Peralatan]) -> None:
         if not daftar:
-            print("  (Tidak ada data peralatan.)")
+            print("Belum ada data peralatan yang tersedia.")
             return
-        print(f"{'KODE':<8}{'NAMA':<20}{'TERSEDIA':<10}KONDISI")
-        print("-" * 46)
+
+        print("-" * 74)
+        print(f"{'KODE':<10} | {'NAMA PERALATAN':<30} | {'TERSEDIA':<10} | {'KONDISI':<14}")
+        print("-" * 74)
         for alat in daftar:
-            print(alat)
+            print(
+                f"{alat.kode_alat:<10} | {alat.nama_alat:<30} | "
+                f"{alat.jumlah_tersedia:<10} | {alat.kondisi:<14}"
+            )
+        print("-" * 74)
 
     def menu_tambah(self):
         self._judul("TAMBAH PERALATAN")
@@ -59,18 +67,18 @@ class Menu:
         jumlah = self._input_angka("Jumlah tersedia", minimum=1)
         kondisi = self._input_teks("Kondisi (mis. Baik/Rusak Ringan)")
         self.manajer.tambah_peralatan(kode, nama, jumlah, kondisi)
-        print("  Peralatan berhasil ditambahkan.")
+        print("Peralatan berhasil ditambahkan.")
 
     def menu_tampilkan(self):
         self._judul("DAFTAR PERALATAN")
-        self._cetak_alat(self.manajer.daftar_peralatan())
+        self._cetak_tabel_peralatan(self.manajer.daftar_peralatan())
 
     def menu_cari(self):
         self._judul("CARI PERALATAN")
         kata = self._input_teks("Kode atau nama alat")
         hasil = self.manajer.cari_peralatan(kata)
         if hasil:
-            self._cetak_alat(hasil)
+            self._cetak_tabel_peralatan(hasil)
         else:
             print(f"  Peralatan '{kata}' tidak ditemukan.")
 
@@ -133,7 +141,7 @@ class Menu:
                 continue
             try:
                 fungsi()
-            except ValueError as err:       # error aturan bisnis dari manajer
+            except ValueError as err:  # error aturan bisnis dari manajer
                 print(f"  [GAGAL] {err}")
             except (KeyboardInterrupt, EOFError):
                 print("\n  Dibatalkan.")

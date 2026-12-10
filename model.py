@@ -7,14 +7,14 @@ class Peralatan:
         self.kondisi = kondisi.strip() if kondisi.strip() else "Baik"
 
     def kurangi_stok(self, jumlah: int) -> bool:
-        """Mengurangi jumlah stok tersedia saat peralatan dipinjam."""
+        # Mengurangi jumlah stok tersedia saat peralatan dipinjam.
         if jumlah <= 0 or jumlah > self.jumlah_tersedia:
             return False
         self.jumlah_tersedia -= jumlah
         return True
 
     def tambah_stok(self, jumlah: int) -> None:
-        """Menambah kembali jumlah stok tersedia saat peralatan dikembalikan."""
+        # Menambah kembali jumlah stok tersedia saat peralatan dikembalikan.
         if jumlah > 0:
             self.jumlah_tersedia += jumlah
 
@@ -45,7 +45,7 @@ class Peminjaman:
         self.status = status
 
     def tandai_dikembalikan(self) -> None:
-        """Mengubah status transaksi menjadi sudah dikembalikan."""
+        # Mengubah status transaksi menjadi sudah dikembalikan.
         self.status = "Dikembalikan"
 
     def __str__(self) -> str:
