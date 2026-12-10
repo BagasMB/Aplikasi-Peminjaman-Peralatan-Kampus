@@ -1,5 +1,5 @@
-# from management_kampus import ManajemenPeminjaman
-from model import Peralatan, Peminjaman
+from model import Peralatan
+
 class Menu:
     def __init__(self, manajer):
         self.manajer = manajer
@@ -29,6 +29,23 @@ class Menu:
             return nilai
 
     @staticmethod
+    def _input_angka_opsional(label):
+        """Enter kosong = tidak diubah (None). Selain itu harus angka >= 0."""
+        while True:
+            teks = input(f"{label} (Enter = tidak diubah): ").strip()
+            if not teks:
+                return None
+            try:
+                nilai = int(teks)
+            except ValueError:
+                print("  [!] Harus berupa angka bulat.")
+                continue
+            if nilai < 0:
+                print("  [!] Nilai tidak boleh negatif.")
+                continue
+            return nilai
+
+    @staticmethod
     def _judul(teks):
         print("\n" + "=" * 44)
         print(f" {teks}")
@@ -39,10 +56,11 @@ class Menu:
         print(" 1. Tambah Peralatan")
         print(" 2. Tampilkan Daftar Peralatan")
         print(" 3. Cari Peralatan")
-        print(" 4. Catat Peminjaman")
-        print(" 5. Catat Pengembalian")
-        print(" 6. Hapus Peralatan")
-        print(" 7. Lihat Riwayat Peminjaman")
+        print(" 4. Ubah Data Peralatan")
+        print(" 5. Catat Peminjaman")
+        print(" 6. Catat Pengembalian")
+        print(" 7. Hapus Peralatan")
+        print(" 8. Lihat Riwayat Peminjaman")
         print(" 0. Keluar")
 
     def _cetak_tabel_peralatan(self, daftar: list[Peralatan]) -> None:
@@ -81,6 +99,17 @@ class Menu:
             self._cetak_tabel_peralatan(hasil)
         else:
             print(f"  Peralatan '{kata}' tidak ditemukan.")
+
+    def menu_ubah(self):
+        self._judul("UBAH DATA PERALATAN")
+        kode = self._input_teks("Kode alat yang diubah").upper()
+        if not self.manajer.cari_peralatan(kode):
+            raise ValueError(f"Alat dengan kode '{kode}' tidak ditemukan.")
+        nama = input("Nama baru (Enter = tidak diubah): ").strip() or None
+        jumlah = self._input_angka_opsional("Jumlah tersedia baru")
+        kondisi = input("Kondisi baru (Enter = tidak diubah): ").strip() or None
+        self.manajer.ubah_peralatan(kode, nama, jumlah, kondisi)
+        print("  Data peralatan berhasil diubah.")
 
     def menu_pinjam(self):
         self._judul("CATAT PEMINJAMAN")
@@ -124,10 +153,11 @@ class Menu:
             "1": self.menu_tambah,
             "2": self.menu_tampilkan,
             "3": self.menu_cari,
-            "4": self.menu_pinjam,
-            "5": self.menu_kembali,
-            "6": self.menu_hapus,
-            "7": self.menu_riwayat,
+            "4": self.menu_ubah,
+            "5": self.menu_pinjam,
+            "6": self.menu_kembali,
+            "7": self.menu_hapus,
+            "8": self.menu_riwayat,
         }
         while True:
             self.tampilkan_menu()
