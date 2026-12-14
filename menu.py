@@ -30,7 +30,7 @@ class Menu:
 
     @staticmethod
     def _input_angka_opsional(label):
-        """Enter kosong = tidak diubah (None). Selain itu harus angka >= 0."""
+        ##Enter kosong = tidak diubah (None). Selain itu harus angka >= 0.
         while True:
             teks = input(f"{label} (Enter = tidak diubah): ").strip()
             if not teks:
@@ -103,8 +103,6 @@ class Menu:
     def menu_ubah(self):
         self._judul("UBAH DATA PERALATAN")
         kode = self._input_teks("Kode alat yang diubah").upper()
-        if not self.manajer.cari_peralatan(kode):
-            raise ValueError(f"Alat dengan kode '{kode}' tidak ditemukan.")
         nama = input("Nama baru (Enter = tidak diubah): ").strip() or None
         jumlah = self._input_angka_opsional("Jumlah tersedia baru")
         kondisi = input("Kondisi baru (Enter = tidak diubah): ").strip() or None
