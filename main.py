@@ -1,4 +1,4 @@
-from management_kampus import ManajemenPeminjaman
+from management_data import ManajemenPeminjaman
 from menu import Menu
 
 def data_dummy(manajemen: ManajemenPeminjaman):
