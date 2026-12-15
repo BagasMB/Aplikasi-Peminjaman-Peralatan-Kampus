@@ -68,9 +68,7 @@ class ManajemenPeminjaman:
 
         alat = self.data_peralatan[kode]
         if not alat.kurangi_stok(jumlah):
-            raise ValueError(
-                f"Stok '{alat.nama_alat}' tidak mencukupi (tersedia: {alat.jumlah_tersedia})!"
-            )
+            raise ValueError(f"Stok '{alat.nama_alat}' tidak mencukupi (tersedia: {alat.jumlah_tersedia})!")
 
         id_peminjaman = f"PJM{self._nomor_urut_pinjam:03d}"
         self._nomor_urut_pinjam += 1
@@ -97,13 +95,13 @@ class ManajemenPeminjaman:
                 and pinjam.kode_alat == kode
                 and pinjam.status == "Dipinjam"
             ):
+
                 transaksi_aktif = pinjam
                 break
 
         if transaksi_aktif is None:
-            raise ValueError(
-                f"Tidak ada peminjaman aktif untuk NIM '{nim}' dengan kode alat '{kode}'!"
-            )
+
+            raise ValueError(f"Tidak ada peminjaman aktif untuk NIM '{nim}' dengan kode alat '{kode}'!")
 
         if kode in self.data_peralatan:
             self.data_peralatan[kode].tambah_stok(transaksi_aktif.jumlah)

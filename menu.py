@@ -11,7 +11,7 @@ class Menu:
             nilai = input(f"{label}: ").strip()
             if nilai:
                 return nilai
-            print("  [!] Input tidak boleh kosong.")
+            print("[!] Input tidak boleh kosong.")
 
     @staticmethod
     def _input_angka(label, minimum=0):
@@ -21,10 +21,27 @@ class Menu:
             try:
                 nilai = int(teks)
             except ValueError:
-                print("  [!] Harus berupa angka bulat.")
+                print("[!] Harus berupa angka bulat.")
                 continue
             if nilai < minimum:
-                print(f"  [!] Nilai minimal {minimum}.")
+                print(f"[!] Nilai minimal {minimum}.")
+                continue
+            return nilai
+
+    @staticmethod
+    def _input_angka_opsional(label):
+        ##Enter kosong = tidak diubah (None). Selain itu harus angka >= 0.
+        while True:
+            teks = input(f"{label} (Enter = tidak diubah): ").strip()
+            if not teks:
+                return None
+            try:
+                nilai = int(teks)
+            except ValueError:
+                print("[!] Harus berupa angka bulat.")
+                continue
+            if nilai < 0:
+                print("[!] Nilai tidak boleh negatif.")
                 continue
             return nilai
 
@@ -98,7 +115,16 @@ class Menu:
         if hasil:
             self._cetak_tabel_peralatan(hasil)
         else:
-            print(f"  Peralatan '{kata}' tidak ditemukan.")
+            print(f"Peralatan '{kata}' tidak ditemukan.")
+
+    def menu_ubah(self):
+        self._judul("UBAH DATA PERALATAN")
+        kode = self._input_teks("Kode alat yang diubah").upper()
+        nama = input("Nama baru (Enter = tidak diubah): ").strip() or None
+        jumlah = self._input_angka_opsional("Jumlah tersedia baru")
+        kondisi = input("Kondisi baru (Enter = tidak diubah): ").strip() or None
+        self.manajer.ubah_peralatan(kode, nama, jumlah, kondisi)
+        print("Data peralatan berhasil diubah.")
 
     def menu_ubah(self):
         self._judul("UBAH DATA PERALATAN")
@@ -116,30 +142,30 @@ class Menu:
         kode = self._input_teks("Kode alat").upper()
         jumlah = self._input_angka("Jumlah dipinjam", minimum=1)
         self.manajer.catat_peminjaman(id_pinjam, nama, kode, jumlah)
-        print("  Peminjaman berhasil dicatat.")
+        print("Peminjaman berhasil dicatat.")
 
     def menu_kembali(self):
         self._judul("CATAT PENGEMBALIAN")
         id_pinjam = self._input_teks("ID peminjam (NIM)")
         kode = self._input_teks("Kode alat").upper()
         self.manajer.catat_pengembalian(id_pinjam, kode)
-        print("  Pengembalian berhasil dicatat, stok diperbarui.")
+        print("Pengembalian berhasil dicatat, stok diperbarui.")
 
     def menu_hapus(self):
         self._judul("HAPUS PERALATAN")
         kode = self._input_teks("Kode alat yang dihapus").upper()
         yakin = input(f"Yakin hapus '{kode}'? (y/n): ").strip().lower()
         if yakin != "y":
-            print("  Penghapusan dibatalkan.")
+            print("Penghapusan dibatalkan.")
             return
         self.manajer.hapus_peralatan(kode)
-        print("  Peralatan berhasil dihapus.")
+        print("Peralatan berhasil dihapus.")
 
     def menu_riwayat(self):
         self._judul("RIWAYAT PEMINJAMAN")
         data = self.manajer.daftar_peminjaman()
         if not data:
-            print("  (Belum ada peminjaman.)")
+            print("(Belum ada peminjaman.)")
             return
         print(f"{'ID':<10}{'NAMA':<16}{'KODE':<8}{'JUMLAH':<8}STATUS")
         print("-" * 52)
@@ -170,6 +196,6 @@ class Menu:
             try:
                 fungsi()
             except ValueError as err:  # error aturan bisnis dari manajer
-                print(f"  [GAGAL] {err}")
+                print(f"[GAGAL] {err}")
             except (KeyboardInterrupt, EOFError):
-                print("\n  Dibatalkan.")
+                print("\nDibatalkan.")
