@@ -35,15 +35,18 @@ class ManajemenPeminjaman:
         if kode not in self.data_peralatan:
             raise ValueError("Peralatan tidak ditemukan!")
 
-        if jumlah_baru < 0:
+        if jumlah_baru is not None and jumlah_baru < 0:
             raise ValueError("Jumlah tidak boleh negatif!")
 
         alat = self.data_peralatan[kode]
-        alat.nama_alat = nama_baru.strip()
-        alat.jumlah_tersedia = int(jumlah_baru)
-        alat.kondisi = kondisi_baru.strip()
+        if nama_baru:
+            alat.nama_alat = nama_baru.strip()
+        if jumlah_baru is not None:
+            alat.jumlah_tersedia = int(jumlah_baru)
+        if kondisi_baru:
+            alat.kondisi = kondisi_baru.strip()
         return alat
-
+        
     def hapus_peralatan(self, kode):
         kode = kode.strip().upper()
         if kode not in self.data_peralatan:
@@ -87,11 +90,17 @@ class ManajemenPeminjaman:
 
         transaksi_aktif = None
         for pinjam in self.data_peminjaman.values():
-            if (pinjam.id_peminjam == nim and pinjam.kode_alat == kode and pinjam.status == "Dipinjam"):
+            if (
+                pinjam.id_peminjam == nim
+                and pinjam.kode_alat == kode
+                and pinjam.status == "Dipinjam"
+            ):
+
                 transaksi_aktif = pinjam
                 break
 
         if transaksi_aktif is None:
+
             raise ValueError(f"Tidak ada peminjaman aktif untuk NIM '{nim}' dengan kode alat '{kode}'!")
 
         if kode in self.data_peralatan:

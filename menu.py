@@ -46,6 +46,23 @@ class Menu:
             return nilai
 
     @staticmethod
+    def _input_angka_opsional(label):
+        ##Enter kosong = tidak diubah (None). Selain itu harus angka >= 0.
+        while True:
+            teks = input(f"{label} (Enter = tidak diubah): ").strip()
+            if not teks:
+                return None
+            try:
+                nilai = int(teks)
+            except ValueError:
+                print("  [!] Harus berupa angka bulat.")
+                continue
+            if nilai < 0:
+                print("  [!] Nilai tidak boleh negatif.")
+                continue
+            return nilai
+
+    @staticmethod
     def _judul(teks):
         print("\n" + "=" * 44)
         print(f" {teks}")
@@ -109,6 +126,15 @@ class Menu:
         self.manajer.ubah_peralatan(kode, nama, jumlah, kondisi)
         print("Data peralatan berhasil diubah.")
 
+    def menu_ubah(self):
+        self._judul("UBAH DATA PERALATAN")
+        kode = self._input_teks("Kode alat yang diubah").upper()
+        nama = input("Nama baru (Enter = tidak diubah): ").strip() or None
+        jumlah = self._input_angka_opsional("Jumlah tersedia baru")
+        kondisi = input("Kondisi baru (Enter = tidak diubah): ").strip() or None
+        self.manajer.ubah_peralatan(kode, nama, jumlah, kondisi)
+        print("  Data peralatan berhasil diubah.")
+
     def menu_pinjam(self):
         self._judul("CATAT PEMINJAMAN")
         id_pinjam = self._input_teks("ID peminjam (NIM)")
@@ -139,7 +165,7 @@ class Menu:
         self._judul("RIWAYAT PEMINJAMAN")
         data = self.manajer.daftar_peminjaman()
         if not data:
-            print("  (Belum ada peminjaman.)")
+            print("(Belum ada peminjaman.)")
             return
         print(f"{'ID':<10}{'NAMA':<16}{'KODE':<8}{'JUMLAH':<8}STATUS")
         print("-" * 52)
