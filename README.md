@@ -99,21 +99,6 @@ Pengembangan dilakukan secara kolaboratif dengan menerapkan alur kerja Git berik
 
 ---
 
-## 🧪 Ringkasan Skenario Pengujian
+## 🧪 Penyimpanan Data
 
-Aplikasi telah diuji menggunakan data contoh (*dummy*) pada skenario normal maupun penanganan kondisi tidak valid:
-
-| No | Skenario Pengujian | Hasil yang Diharapkan | Status |
-| :---: | :--- | :--- | :---: |
-| 1 | Tambah alat baru `ALT005` | Data alat baru tersimpan di *dictionary* | ✅ Sesuai |
-| 2 | Tambah kode duplikat `ALT001` | Ditolak dengan pesan `[GAGAL] kode sudah tersedia` | ✅ Sesuai |
-| 3 | Cari kata kunci `"kamera"` | Menampilkan `Kamera DSLR Canon EOS (ALT003)` | ✅ Sesuai |
-| 4 | Cari kata kunci `"drone"` | Menampilkan pesan peralatan tidak ditemukan | ✅ Sesuai |
-| 5 | Ubah stok `ALT002` menjadi `10` (nama & kondisi di-Enter) | Stok `ALT002` berubah menjadi `10`, nama & kondisi tetap | ✅ Sesuai |
-| 6 | Pinjam `ALT003` sebanyak `2` unit | Peminjaman tercatat (`PJM002`), sisa stok `ALT003` menjadi `1` | ✅ Sesuai |
-| 7 | Pinjam `ALT003` sebanyak `5` unit (melebihi stok) | Ditolak dengan pesan `[GAGAL] stok tidak mencukupi` | ✅ Sesuai |
-| 8 | Hapus `ALT001` yang masih dipinjam | Ditolak dengan pesan `[GAGAL] alat sedang dipinjam` | ✅ Sesuai |
-| 9 | Catat pengembalian NIM `230101001` untuk `ALT001` | Status `PJM001` menjadi `Dikembalikan`, stok `ALT001` kembali `5` | ✅ Sesuai |
-| 10 | Hapus `ALT004` yang tidak sedang dipinjam | Data `ALT004` berhasil dihapus dari daftar | ✅ Sesuai |
-
-> **Catatan**: Seluruh data mahasiswa dan peralatan di dalam aplikasi ini merupakan data contoh (*dummy*) untuk keperluan simulasi akademik.
+Aplikasi menggunakan dictionary Python untuk menyimpan data peminjaman peralatan selama program berjalan. Data tidak disimpan secara permanen ke database atau file eksternal.
