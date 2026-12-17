@@ -29,7 +29,7 @@ class Peminjaman:
     def __init__(
         self,
         id_peminjaman: str,
-        id_peminjam: str,
+        id_peminjam: str, #NIM
         nama_peminjam: str,
         kode_alat: str,
         nama_alat: str,

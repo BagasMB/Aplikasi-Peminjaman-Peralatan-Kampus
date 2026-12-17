@@ -1,6 +1,5 @@
 from model import Peralatan, Peminjaman
 
-
 class ManajemenPeminjaman:
 
     def __init__(self):
@@ -58,6 +57,7 @@ class ManajemenPeminjaman:
 
         del self.data_peralatan[kode]
 
+    # Tambah Catatan
     def catat_peminjaman(self, id_peminjam, nama_peminjam, kode_alat, jumlah):
         kode = kode_alat.strip().upper()
         if kode not in self.data_peralatan:
@@ -84,6 +84,7 @@ class ManajemenPeminjaman:
         self.data_peminjaman[id_peminjaman] = peminjaman
         return peminjaman
 
+    # Tambah Catatan
     def catat_pengembalian(self, id_peminjam, kode_alat):
         nim = id_peminjam.strip()
         kode = kode_alat.strip().upper()

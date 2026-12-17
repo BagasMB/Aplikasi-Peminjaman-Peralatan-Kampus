@@ -8,7 +8,7 @@ Aplikasi berbasis **Command Line Interface (CLI)** yang dibangun menggunakan bah
 
 Unit Sarana dan Prasarana (Sarpras) kampus menyediakan berbagai peralatan seperti proyektor, kabel HDMI, kamera, dan speaker yang dapat dipinjam oleh mahasiswa. Pencatatan yang tidak tertata rentan menyebabkan peminjaman melebihi stok dan sulitnya penelusuran riwayat peminjam.
 
-**Tujuan aplikasi ini adalah:**a
+**Tujuan aplikasi ini adalah:**
 - Menyediakan aplikasi console untuk mengelola data inventaris dan peminjaman peralatan kampus secara terstruktur.
 - Menerapkan konsep OOP (*Class*, *Object*, *Attribute*, *Method*) serta penyimpanan data berbasis `dictionary` Python.
 - Melatih kerja kolaboratif tim melalui *branch*, *commit*, *Pull Request*, *code review*, dan *merge* di GitHub.
@@ -48,7 +48,7 @@ Aplikasi-Peminjaman-Peralatan-Kampus/
 | `model.py` | `Peralatan` | `kode_alat`, `nama_alat`, `jumlah_tersedia`, `kondisi` | `kurangi_stok()`, `tambah_stok()`, `__str__()` |
 | `model.py` | `Peminjaman` | `id_peminjaman`, `id_peminjam`, `nama_peminjam`, `kode_alat`, `nama_alat`, `jumlah`, `status` | `tandai_dikembalikan()`, `__str__()` |
 | `management_data.py` | `ManajemenPeminjaman` | `data_peralatan` (`dict`), `data_peminjaman` (`dict`), `_nomor_urut_pinjam` | `tambah_peralatan()`, `daftar_peralatan()`, `cari_peralatan()`, `ubah_peralatan()`, `hapus_peralatan()`, `catat_peminjaman()`, `catat_pengembalian()`, `daftar_peminjaman()` |
-| `menu.py` | `Menu` | `manajer` | `jalankan()`, `tampilkan_menu()`, `menu_tambah()`, `menu_tampilkan()`, `menu_cari()`, `menu_ubah()`, `menu_pinjam()`, `menu_kembali()`, `menu_hapus()`, `menu_riwayat()` |
+| `menu.py` | `Menu` | `manajer` | `jalankan()`, `tampilkan_menu()`, `menu_tambah()`, `menu_tampilkan()`, `menu_cari()`, `menu_ubah()`, `menu_pinjam()`, `menu_pengembalian()`, `menu_hapus()`, `menu_riwayat()` |
 
 ---
 
@@ -78,7 +78,7 @@ Aplikasi-Peminjaman-Peralatan-Kampus/
 
 ---
 
-## 👥 Anggota Kelompok 3 & Pembagian Peran
+## 👥 Anggota Kelompok 3 & Pembagian Tugas
 
 | No | Nama Anggota | NIM | Peran | Branch Git | File Tanggung Jawab |
 | :---: | :--- | :---: | :--- | :--- | :--- |
