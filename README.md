@@ -8,7 +8,7 @@ Aplikasi berbasis **Command Line Interface (CLI)** yang dibangun menggunakan bah
 
 Unit Sarana dan Prasarana (Sarpras) kampus menyediakan berbagai peralatan seperti proyektor, kabel HDMI, kamera, dan speaker yang dapat dipinjam oleh mahasiswa. Pencatatan yang tidak tertata rentan menyebabkan peminjaman melebihi stok dan sulitnya penelusuran riwayat peminjam.
 
-**Tujuan aplikasi ini adalah:**a
+**Tujuan aplikasi ini adalah:**
 - Menyediakan aplikasi console untuk mengelola data inventaris dan peminjaman peralatan kampus secara terstruktur.
 - Menerapkan konsep OOP (*Class*, *Object*, *Attribute*, *Method*) serta penyimpanan data berbasis `dictionary` Python.
 - Melatih kerja kolaboratif tim melalui *branch*, *commit*, *Pull Request*, *code review*, dan *merge* di GitHub.
@@ -48,7 +48,7 @@ Aplikasi-Peminjaman-Peralatan-Kampus/
 | `model.py` | `Peralatan` | `kode_alat`, `nama_alat`, `jumlah_tersedia`, `kondisi` | `kurangi_stok()`, `tambah_stok()`, `__str__()` |
 | `model.py` | `Peminjaman` | `id_peminjaman`, `id_peminjam`, `nama_peminjam`, `kode_alat`, `nama_alat`, `jumlah`, `status` | `tandai_dikembalikan()`, `__str__()` |
 | `management_data.py` | `ManajemenPeminjaman` | `data_peralatan` (`dict`), `data_peminjaman` (`dict`), `_nomor_urut_pinjam` | `tambah_peralatan()`, `daftar_peralatan()`, `cari_peralatan()`, `ubah_peralatan()`, `hapus_peralatan()`, `catat_peminjaman()`, `catat_pengembalian()`, `daftar_peminjaman()` |
-| `menu.py` | `Menu` | `manajer` | `jalankan()`, `tampilkan_menu()`, `menu_tambah()`, `menu_tampilkan()`, `menu_cari()`, `menu_ubah()`, `menu_pinjam()`, `menu_kembali()`, `menu_hapus()`, `menu_riwayat()` |
+| `menu.py` | `Menu` | `manajer` | `jalankan()`, `tampilkan_menu()`, `menu_tambah()`, `menu_tampilkan()`, `menu_cari()`, `menu_ubah()`, `menu_pinjam()`, `menu_pengembalian()`, `menu_hapus()`, `menu_riwayat()` |
 
 ---
 
@@ -78,7 +78,7 @@ Aplikasi-Peminjaman-Peralatan-Kampus/
 
 ---
 
-## 👥 Anggota Kelompok 3 & Pembagian Peran
+## 👥 Anggota Kelompok 3 & Pembagian Tugas
 
 | No | Nama Anggota | NIM | Peran | Branch Git | File Tanggung Jawab |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -99,21 +99,6 @@ Pengembangan dilakukan secara kolaboratif dengan menerapkan alur kerja Git berik
 
 ---
 
-## 🧪 Ringkasan Skenario Pengujian
+## 🧪 Penyimpanan Data
 
-Aplikasi telah diuji menggunakan data contoh (*dummy*) pada skenario normal maupun penanganan kondisi tidak valid:
-
-| No | Skenario Pengujian | Hasil yang Diharapkan | Status |
-| :---: | :--- | :--- | :---: |
-| 1 | Tambah alat baru `ALT005` | Data alat baru tersimpan di *dictionary* | ✅ Sesuai |
-| 2 | Tambah kode duplikat `ALT001` | Ditolak dengan pesan `[GAGAL] kode sudah tersedia` | ✅ Sesuai |
-| 3 | Cari kata kunci `"kamera"` | Menampilkan `Kamera DSLR Canon EOS (ALT003)` | ✅ Sesuai |
-| 4 | Cari kata kunci `"drone"` | Menampilkan pesan peralatan tidak ditemukan | ✅ Sesuai |
-| 5 | Ubah stok `ALT002` menjadi `10` (nama & kondisi di-Enter) | Stok `ALT002` berubah menjadi `10`, nama & kondisi tetap | ✅ Sesuai |
-| 6 | Pinjam `ALT003` sebanyak `2` unit | Peminjaman tercatat (`PJM002`), sisa stok `ALT003` menjadi `1` | ✅ Sesuai |
-| 7 | Pinjam `ALT003` sebanyak `5` unit (melebihi stok) | Ditolak dengan pesan `[GAGAL] stok tidak mencukupi` | ✅ Sesuai |
-| 8 | Hapus `ALT001` yang masih dipinjam | Ditolak dengan pesan `[GAGAL] alat sedang dipinjam` | ✅ Sesuai |
-| 9 | Catat pengembalian NIM `230101001` untuk `ALT001` | Status `PJM001` menjadi `Dikembalikan`, stok `ALT001` kembali `5` | ✅ Sesuai |
-| 10 | Hapus `ALT004` yang tidak sedang dipinjam | Data `ALT004` berhasil dihapus dari daftar | ✅ Sesuai |
-
-> **Catatan**: Seluruh data mahasiswa dan peralatan di dalam aplikasi ini merupakan data contoh (*dummy*) untuk keperluan simulasi akademik.
+Aplikasi menggunakan dictionary Python untuk menyimpan data peminjaman peralatan selama program berjalan. Data tidak disimpan secara permanen ke database atau file eksternal.
